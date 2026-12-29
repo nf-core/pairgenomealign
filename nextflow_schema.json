@@ -91,7 +91,7 @@
                 "seed": {
                     "type": "string",
                     "enum": ["YASS", "NEAR", "MAM4", "MAM8", "RY4", "RY8", "RY16", "RY32", "RY64", "RY128"],
-                    "help_text": "LAST creates a database of seed sequences in the _target_ genome, and provides different ways to generate these seeds. `MAM8` finds weak similarities with high sensitivity, but low speed and high memory usage. `RY4` (default) to `RY128` that reduce run time and memory use at the expense of sensitivity, by only seeking seeds at ~1/4 to ~1/128 of positions in each sequence. See [https://gitlab.com/mcfrith/last/-/blob/main/doc/last-seeds.rst](https://gitlab.com/mcfrith/last/-/blob/main/doc/last-seeds.rst) for details.",
+                    "help_text": "LAST creates a database of seed sequences in the _target_ genome, and provides different ways to generate these seeds. `MAM8` finds weak similarities with high sensitivity, but low speed and high memory usage. `RY4` (default) to `RY128` reduce run time and memory use at the expense of sensitivity, by only seeking seeds at ~1/4 to ~1/128 of positions in each sequence. RY seeds also set `lastal -m2` (at most two initial matches per query position instead of LAST's built-in 10), which contributes to their speed and memory savings. Override this with `--lastal_extr_args=-m10` (use `=` so a leading `-` is not parsed as an option); `-m10` or higher is recommended for self-alignments and duplication analyses. See [https://gitlab.com/mcfrith/last/-/blob/main/doc/last-seeds.rst](https://gitlab.com/mcfrith/last/-/blob/main/doc/last-seeds.rst) for details.",
                     "description": "Select the LAST seed to index the _target_ genome.",
                     "default": "RY4",
                     "fa_icon": "fas fa-seedling"
@@ -123,7 +123,7 @@
                 "m2m": {
                     "type": "boolean",
                     "description": "Make a many to many alignment",
-                    "help_text": "This adds time and can comsume considerable amount of space; use only if you need that data, for instance in the case of a self-alignment",
+                    "help_text": "This adds time and can consume considerable amounts of space; use only if you need that data, for instance in the case of a self-alignment. With RY seeds (including the default `RY4`), `lastal` runs with `-m2`; for self-alignments and duplication analyses, pass `--lastal_extr_args=-m10` or higher.",
                     "fa_icon": "fas fa-arrows-alt"
                 },
                 "lastal_params": {
@@ -141,6 +141,7 @@
                 "lastal_extr_args": {
                     "type": "string",
                     "description": "Arguments passed only to `lastal` (useful when they are not recognised by `last-train`).",
+                    "help_text": "Use `=` when a value starts with `-`, so it is not parsed as a pipeline option (for example `--lastal_extr_args=-m10` to override the `-m2` set by RY seeds).",
                     "fa_icon": "fas fa-align-center"
                 },
                 "last_split_mismap": {
